@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0891B2" />
+<title>Feedback — DE dentist</title>
+
+<!-- ============ FAVICON / LOGO ============ -->
+<link rel="icon" type="image/jpeg" href="de.icone.jpeg" />
+<link rel="shortcut icon" type="image/jpeg" href="de.icone.jpeg" />
+<link rel="apple-touch-icon" href="de.icone.jpeg" />
+<meta name="msapplication-TileImage" content="de.icone.jpeg" />
+<meta name="msapplication-TileColor" content="#0891B2" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --primary:#1677D2;--primary-hover:#0891B2;--info:#0891B2;--info-dark:#0E7490;
+    --ink:#0B1220;--ink-2:#1E293B;--muted:#64748B;--line:#E5EAF1;--radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:-.02em}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.4,0,.2,1), box-shadow .3s;
+    padding-top:env(safe-area-inset-top);
+  }
+  header.hidden{transform:translateY(-110%)}
+  header.scrolled{box-shadow:0 8px 24px -12px rgba(15,23,42,.15)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-logo{
+    width:46px;height:46px;border-radius:12px;object-fit:cover;
+    box-shadow:0 8px 20px -8px rgba(22,119,210,.5);
+    background:linear-gradient(135deg,var(--primary),var(--info));
+    flex-shrink:0;
+  }
+  .brand-text{min-width:0}
+  .brand-text b{display:block;font-size:16px;font-weight:800;line-height:1.1}
+  .brand-text span{font-size:11px;color:var(--muted);font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .back-link{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:600;color:var(--ink-2);transition:color .2s;
+    white-space:nowrap;flex-shrink:0;
+  }
+  .back-link:hover{color:var(--primary)}
+  .back-link svg{width:16px;height:16px}
+
+  .page{padding:100px 0 64px}
+  .head{text-align:center;margin-bottom:40px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+  .head h1{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.15}
+  .head p{margin-top:10px;color:var(--muted);font-size:16px;max-width:560px;margin-left:auto;margin-right:auto}
+
+  .gallery-section{margin-bottom:56px}
+  .gallery-section .section-head{text-align:center;margin-bottom:32px}
+  .gallery-section .section-head h2{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.2}
+  .gallery-section .section-head p{margin-top:8px;color:var(--muted);font-size:15px}
+
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gallery-item{
+    position:relative;border-radius:14px;overflow:hidden;
+    aspect-ratio:1/1;background:#F1F5F9;border:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s;
+    display:block;
+  }
+  .gallery-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(22,119,210,.45)}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .gallery-item:hover img{transform:scale(1.08)}
+
+  .split{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+
+  .form-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px;box-shadow:0 24px 60px -30px rgba(15,23,42,.18);
+  }
+  .form-card h2{font-size:20px;font-weight:800;margin-bottom:6px}
+  .form-card .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);
+    font-size:16px;font-family:inherit;color:var(--ink);background:#fff;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(22,119,210,.12);
+  }
+  .field textarea{resize:vertical;min-height:110px}
+
+  .stars{display:flex;gap:4px;margin-top:6px}
+  .star{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;cursor:pointer;transition:all .2s}
+  .star svg{width:28px;height:28px;fill:#E2E8F0;transition:fill .2s, transform .2s}
+  .star:hover svg{transform:scale(1.15)}
+  .star.active svg{fill:#FBBF24}
+  .star.active{animation:pop .3s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .rating-label{font-size:13px;color:var(--muted);margin-top:6px}
+
+  .submit-btn{
+    width:100%;padding:15px 24px;border-radius:12px;font-weight:700;font-size:16px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-hover));
+    color:#fff;box-shadow:0 12px 28px -10px rgba(22,119,210,.55);
+    transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(22,119,210,.65)}
+
+  .info-side{display:flex;flex-direction:column;gap:20px}
+  .info-card{
+    background:linear-gradient(160deg,var(--info) 0%, var(--info-dark) 100%);
+    color:#fff;border-radius:var(--radius);padding:28px;
+    position:relative;overflow:hidden;
+  }
+  .info-card::before{
+    content:"";position:absolute;top:-100px;right:-100px;width:300px;height:300px;
+    border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);
+  }
+  .info-card h3{font-size:18px;font-weight:800;margin-bottom:10px;position:relative;z-index:1}
+  .info-card p{font-size:14px;color:rgba(255,255,255,.9);line-height:1.7;position:relative;z-index:1}
+  .info-list{list-style:none;margin-top:14px;position:relative;z-index:1}
+  .info-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.92);padding:7px 0}
+  .info-list svg{width:16px;height:16px;stroke:#fff;flex-shrink:0}
+
+  .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .contact-card h3{font-size:16px;font-weight:700;margin-bottom:12px}
+  .contact-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;color:var(--muted);font-size:13px}
+  .contact-row svg{width:17px;height:17px;stroke:var(--primary);flex-shrink:0;margin-top:2px}
+  .contact-row a{color:var(--ink);font-weight:600;overflow-wrap:anywhere;word-break:break-word}
+  .contact-row a:hover{color:var(--primary)}
+  .contact-row span{overflow-wrap:anywhere;word-break:break-word}
+
+  .success{
+    display:none;background:linear-gradient(135deg,#ECFDF5,#D1FAE5);
+    border:1px solid #A7F3D0;color:#065F46;
+    border-radius:12px;padding:14px 18px;margin-bottom:18px;
+    font-size:14px;font-weight:600;
+  }
+  .success.show{display:block;animation:slideDown .4s}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+  footer{background:linear-gradient(180deg,var(--info) 0%, var(--info-dark) 100%);color:#fff;padding:28px 0;text-align:center;font-size:13px}
+
+  .wa-float{
+    position:fixed;bottom:20px;right:20px;z-index:60;
+    width:56px;height:56px;border-radius:50%;
+    background:#25D366;display:grid;place-items:center;
+    box-shadow:0 10px 26px -8px rgba(37,211,102,.65);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .wa-float:hover{transform:scale(1.1) rotate(6deg)}
+  .wa-float svg{width:28px;height:28px;fill:#fff}
+
+  @media (max-width:900px){
+    .split{grid-template-columns:1fr;gap:28px}
+    .gallery-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+  }
+  @media (max-width:640px){
+    .container{padding:0 16px}
+    .brand-logo{width:44px;height:44px;border-radius:11px}
+    .brand-text b{font-size:15px}
+    .brand-text span{font-size:10px}
+    .back-link{font-size:13px;gap:6px}
+    .back-link svg{width:14px;height:14px}
+    .page{padding:92px 0 48px}
+    .head{margin-bottom:32px}
+    .head p{font-size:15px;padding:0 8px}
+    .gallery-section{margin-bottom:44px}
+    .gallery-section .section-head{margin-bottom:24px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .gallery-item{border-radius:12px}
+    .form-card{padding:22px 18px}
+    .field input,.field select,.field textarea{padding:12px 14px}
+    .star{width:44px;height:44px}
+    .star svg{width:30px;height:30px}
+    .info-card{padding:22px}
+    .contact-card{padding:18px}
+    footer{padding:22px 0;font-size:12px}
+    .wa-float{width:52px;height:52px;bottom:16px;right:16px}
+    .wa-float svg{width:26px;height:26px}
+  }
+  @media (max-width:380px){
+    .brand-text span{display:none}
+    .back-link span{display:none}
+    .gallery-grid{gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="de.icone.jpeg" alt="DE dentist logo" class="brand-logo" />
+      <div class="brand-text">
+        <b>DE dentist</b>
+        <span>Dr. Dina Ezz</span>
+      </div>
+    </a>
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Back</span>
+    </a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">Your opinion matters</span>
+      <h1>Share Your Feedback</h1>
+      <p>Tell us about your visit to DE dentist. Your feedback helps us improve every day.</p>
+    </div>
+
+    <section class="gallery-section">
+      <div class="section-head">
+        <span class="eyebrow">From our patients</span>
+        <h2>Patient Feedback</h2>
+        <p>Real moments from real visits.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <a href="feedback/feedback-1.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-1.jpeg" alt="Patient feedback 1" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-2.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-2.jpeg" alt="Patient feedback 2" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-3.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-3.jpeg" alt="Patient feedback 3" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-4.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-4.jpeg" alt="Patient feedback 4" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-5.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-5.jpeg" alt="Patient feedback 5" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-6.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-6.jpeg" alt="Patient feedback 6" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-7.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-7.jpeg" alt="Patient feedback 7" loading="lazy" />
+        </a>
+        <a href="feedback/feedback-8.jpeg" target="_blank" class="gallery-item">
+          <img src="feedback/feedback-8.jpeg" alt="Patient feedback 8" loading="lazy" />
+        </a>
+      </div>
+    </section>
+
+    <div class="split">
+      <div class="form-card">
+        <div class="success" id="successMsg">
+          ✅ Thank you! Your feedback has been received. We appreciate your time.
+        </div>
+
+        <h2>Feedback Form</h2>
+        <p class="sub">All fields are optional except your rating.</p>
+
+        <form id="feedbackForm" novalidate>
+          <div class="field">
+            <label>Your Rating <span style="color:#EF4444">*</span></label>
+            <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
+              <button type="button" class="star" data-value="1" aria-label="1 star"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></button>
+              <button type="button" class="star" data-value="2" aria-label="2 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></button>
+              <button type="button" class="star" data-value="3" aria-label="3 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></button>
+              <button type="button" class="star" data-value="4" aria-label="4 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></button>
+              <button type="button" class="star" data-value="5" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></button>
+            </div>
+            <p class="rating-label" id="ratingLabel">Tap a star to rate</p>
+            <input type="hidden" id="rating" value="0" />
+          </div>
+
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your name" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" placeholder="+20 10 1500 2000" autocomplete="tel" inputmode="tel" />
+          </div>
+
+          <div class="field">
+            <label for="service">Which service did you visit for?</label>
+            <select id="service">
+              <option value="">Select a service</option>
+              <option>Cosmetic Dentistry</option>
+              <option>Root Canal</option>
+              <option>Dental Implants</option>
+              <option>Orthodontics</option>
+              <option>Check-up & Consultation</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Your Feedback</label>
+            <textarea id="message" placeholder="Tell us about your experience..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+      </div>
+
+      <aside class="info-side">
+        <div class="info-card">
+          <h3>Why your feedback matters</h3>
+          <p>Every comment helps us raise the standard of care at DE dentist. We read every message and follow up personally.</p>
+          <ul class="info-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Personal follow-up from our team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Continuous improvement of services</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Better appointment experience</li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <h3>Prefer to talk directly?</h3>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+            <a href="https://wa.me/201015002000" target="_blank" rel="noopener noreferrer">+20 10 1500 2000</a>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            <a href="mailto:dedentistclinic@gmail.com">dedentistclinic@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>2863+P6H، شارع 9، الأباجية، المقطم، محافظة القاهرة، 4414301</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> DE dentist – Dr. Dina Ezz. All rights reserved.
+</footer>
+
+<a class="wa-float"
+   href="https://wa.me/201015002000?text=Hello%20DE%20dentist%2C%20I%27d%20like%20to%20book%20an%20appointment."
+   target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('siteHeader');
+  let lastY = window.scrollY, ticking = false;
+  function onScroll(){
+    const y = window.scrollY;
+    if (y > lastY && y > 120) header.classList.add('hidden');
+    else header.classList.remove('hidden');
+    header.classList.toggle('scrolled', y > 12);
+    lastY = y; ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+
+  const stars = document.querySelectorAll('.star');
+  const ratingInput = document.getElementById('rating');
+  const ratingLabel = document.getElementById('ratingLabel');
+  const labels = ['','Very Bad','Bad','Good','Very Good','Excellent'];
+
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      const val = parseInt(star.dataset.value);
+      ratingInput.value = val;
+      stars.forEach(s => s.classList.remove('active'));
+      stars.forEach(s => { if (parseInt(s.dataset.value) <= val) s.classList.add('active'); });
+      ratingLabel.textContent = labels[val] + ' (' + val + '/5)';
+      ratingLabel.style.color = '';
+    });
+  });
+
+  const form = document.getElementById('feedbackForm');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (ratingInput.value === '0') {
+      ratingLabel.textContent = 'Please choose a rating first';
+      ratingLabel.style.color = '#EF4444';
+      return;
+    }
+    successMsg.classList.add('show');
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.reset();
+    stars.forEach(s => s.classList.remove('active'));
+    ratingInput.value = '0';
+    ratingLabel.textContent = 'Tap a star to rate';
+    setTimeout(() => successMsg.classList.remove('show'), 6000);
+  });
+</script>
+
+</body>
+</html>
